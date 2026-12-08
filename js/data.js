@@ -1,0 +1,51 @@
+/* CONTURE data: styles, room types, floor plans and furniture options */
+const STYLES=[
+["Modern","Clean lines, open space and a restrained palette with one bold statement piece.","Low sofa · glass coffee table · arc floor lamp",["#e9e6e0","#2f3a40","#b7a99a","#d86f45"],"Low-profile"],
+["Scandinavian","Light woods, soft textiles and an airy feel that makes small rooms breathe.","Oak shelving · wool throw · paper pendant",["#f4f1ea","#d9cdbb","#8da399","#3f4b52"],"Light oak"],
+["Minimalist","Everything earns its place. A tight palette, hidden storage and calm negative space.","Platform bed · built-in storage · one art piece",["#f2f2f0","#cfcfcb","#8e8e8a","#222222"],"Slim matte"],
+["Industrial","Raw materials and moody tones with warm metal accents.","Leather sofa · steel shelving · Edison bulbs",["#2b2b2b","#6b5b4b","#a3a3a3","#c77d3a"],"Steel & leather"],
+["Boho","Layered rugs, plants and handmade pieces in earthy, free-spirited colour.","Rattan chair · macramé · patterned rug",["#c96f4a","#e0b77d","#7a8f5c","#5b3a29"],"Rattan"],
+["Japandi","Japanese calm meets Nordic warmth: natural wood, muted tones, quiet craft.","Low wooden table · linen curtains · ceramic vase",["#e7ded0","#b59a7b","#6e7a66","#2e2a27"],"Ash wood"]];
+const ROOMS={
+"Living room":{i:"☖",s:"Where life happens",m:"Living room mode on! Let’s make it the heart of the home.",items:["sofa","coffee table","floor lamp","accent chair","area rug","media console"],tips:["Anchor the seating around a rug.","Layer three light sources: ambient, task and accent.","Leave about 45 cm between sofa and coffee table.","Float furniture off the walls to make the room feel larger."]},
+"Bedroom":{i:"☾",s:"Calm, cosy, yours",m:"Bedroom mode! Let’s build a calm place to switch off.",items:["bed frame","bedside tables","wardrobe","reading lamp","rug","curtains"],tips:["Keep the bed visible from the door.","Warm bulbs only (2700K) for a restful glow.","Hang curtains high and wide to add height.","Hide clutter in under-bed storage."]},
+"Kitchen":{i:"♨",s:"Heart of the home",m:"Kitchen mode! Let’s make it work as well as it looks.",items:["pendant lights","bar stools","open shelving","runner rug","storage jars","counter lamp"],tips:["Keep the work triangle clear: sink, hob, fridge.","Under-cabinet lighting transforms prep space.","Mix open shelves with closed storage.","One hero material is enough."]},
+"Home office":{i:"✎",s:"Focus mode on",m:"Office mode! Let’s set up a space you can focus in.",items:["desk","ergonomic chair","task lamp","bookshelf","desk plant","cable tray"],tips:["Place the desk beside a window, not facing it.","Raise your monitor to eye level.","Use a task lamp opposite your writing hand.","Keep one shelf for things that inspire you."]}};
+const DES={
+"Living room":{W:450,H:350,cat:[["Sofa","🛋️",200,90],["Coffee table","☕",100,60],["Armchair","💺",80,80],["Rug","🟫",240,170,1],["TV unit","📺",160,40],["Floor lamp","💡",35,35,1],["Bookshelf","📚",100,35],["Plant","🪴",45,45]],
+ess:[["Sofa","Start with the sofa: it sets the layout. Face it toward the TV or window."],["Rug","A rug anchors the seating. Front legs should sit on it."],["Coffee table","Keep about 40 cm between sofa and table for easy reach."],["TV unit","Put the focal point opposite the sofa."],["Floor lamp","Add a corner lamp for a second light source."]],
+st:[["TV unit",145,15],["Rug",105,100],["Sofa",125,235],["Coffee table",175,150],["Floor lamp",385,250]]},
+"Bedroom":{W:400,H:350,cat:[["Bed","🛏️",160,200],["Bedside table","🗄️",45,40],["Wardrobe","🚪",150,60],["Rug","🟫",240,170,1],["Dresser","🗃️",110,45],["Reading lamp","💡",30,30,1],["Armchair","💺",80,80],["Plant","🪴",45,45]],
+ess:[["Bed","Put the bed head against the longest wall, visible from the door."],["Bedside table","Add a table within arm’s reach of the pillow."],["Wardrobe","Keep storage clear of the bed to leave a 60 cm walkway."],["Rug","Let the rug extend about 50 cm past each side of the bed."],["Reading lamp","Warm light (2700K) by the bed helps you wind down."]],
+st:[["Bed",120,10],["Bedside table",70,15],["Rug",80,120],["Wardrobe",20,285],["Reading lamp",77,18]]},
+"Kitchen":{W:400,H:300,cat:[["Counter","🍳",240,60],["Island","🍽️",150,80],["Bar stool","🪑",40,40],["Fridge","🧊",70,70],["Dining table","🍴",120,80],["Pendant lights","💡",100,25,1],["Runner rug","🟫",160,60,1],["Plant","🪴",45,45]],
+ess:[["Counter","Run the counter along one wall for prep and storage."],["Fridge","Keep the fridge at the end of the counter run, not between sink and hob."],["Island","Leave about 100 cm around an island so two people can pass."],["Bar stool","Allow roughly 60 cm of width per stool."],["Pendant lights","Hang pendants about 75 cm above the island or table."]],
+st:[["Counter",15,10],["Fridge",315,10],["Island",125,150],["Bar stool",160,230],["Pendant lights",150,165]]},
+"Home office":{W:330,H:300,cat:[["Desk","🖥️",140,70],["Ergonomic chair","🪑",60,60],["Bookshelf","📚",100,35],["Filing cabinet","🗄️",45,55],["Task lamp","💡",30,30,1],["Rug","🟫",200,140,1],["Plant","🪴",45,45],["Armchair","💺",80,80]],
+ess:[["Desk","Put the desk beside a window, not facing it, to avoid glare."],["Ergonomic chair","Leave about 90 cm behind the chair so you can push back."],["Task lamp","Place the lamp opposite your writing hand."],["Bookshelf","Keep reference books within reach."],["Plant","A plant in your line of sight eases eye strain."]],
+st:[["Desk",95,15],["Ergonomic chair",135,95],["Task lamp",110,25],["Bookshelf",115,262],["Plant",280,15]]}};
+const VAR={
+"Sofa":["3-seater|210|90|Classic family size that suits most living rooms|Mid","L-shaped|260|160|Seats a crowd and zones an open-plan room|Premium","Loveseat|150|85|Compact two-seater for small spaces|Budget","Chesterfield|220|95|Tufted and timeless, a true statement piece|Premium"],
+"Coffee table":["Round|90|90|Soft edges and easy to walk around|Mid","Rectangular|110|60|Classic and fits most sofas|Budget","Nesting set|80|50|Two tables that tuck away when needed|Mid"],
+"Armchair":["Accent chair|75|80|Colourful seat for a reading corner|Mid","Recliner|90|95|Maximum comfort for movie nights|Premium","Wingback|80|85|Elegant high back, great beside a window|Premium"],
+"Rug":["Large rectangle|240|170|Fits the whole seating group or bed|Mid","Round|180|180|Softens a square room|Mid","Small accent|160|110|Adds colour in compact spaces|Budget"],
+"TV unit":["Low console|160|40|Clean and modern with closed storage|Mid","Wall-mounted|180|35|Floats to free up floor space|Premium","Open shelf unit|140|40|Display books and decor under the TV|Budget"],
+"Floor lamp":["Arc lamp|40|40|Reaches over the sofa like a pendant|Premium","Tripod|35|35|Scandi style with a soft shade|Mid","Slim reading lamp|30|30|Bright and narrow for tight corners|Budget"],
+"Bookshelf":["Tall open shelf|100|35|Show off books and decor|Mid","Cube storage|120|38|Modular boxes for toys and books|Budget","Ladder shelf|70|40|Leans on the wall, ideal for small rooms|Budget"],
+"Plant":["Fiddle-leaf fig|50|50|Big leaves for a tall statement|Mid","Snake plant|40|40|Nearly indestructible, low light is fine|Budget","Palm|60|60|Lush and tropical for bright corners|Mid"],
+"Bed":["Queen|160|200|The popular choice for couples and singles|Mid","King|180|210|Plenty of room, needs a larger bedroom|Premium","Single|100|200|Perfect for kids and guest rooms|Budget","Storage bed|160|205|Drawers underneath hide the clutter|Mid"],
+"Bedside table":["Two-drawer|45|40|Classic with hidden storage|Mid","Floating|40|30|Wall-hung to keep the floor clear|Mid","Open shelf|40|35|Light and airy for small rooms|Budget"],
+"Wardrobe":["Sliding door|180|60|Saves swing space in tight rooms|Premium","Hinged 3-door|150|60|Classic roomy storage|Mid","Open rail|120|45|Display your clothes, minimal and affordable|Budget"],
+"Dresser":["6-drawer|110|45|Lots of folded-clothes storage|Mid","Tallboy|70|45|Narrow and tall for small spaces|Mid","Low chest|140|45|The wide top doubles as a display shelf|Mid"],
+"Reading lamp":["Clip-on|15|15|Attaches to the headboard and saves space|Budget","Table lamp|30|30|Warm glow on the bedside table|Mid","Wall sconce|20|20|Hardwired and tidy, no table needed|Premium"],
+"Counter":["Straight run|240|60|Simple single-wall kitchen|Mid","L-shaped|300|60|Wraps a corner for more prep space|Premium","Compact|180|60|Made for small studio kitchens|Budget"],
+"Island":["Fixed island|150|80|Prep space with storage below|Premium","Mobile cart|100|50|Roll it wherever you need it|Budget","Breakfast bar|180|70|Overhang for stools and quick meals|Premium"],
+"Bar stool":["Backless|35|35|Tucks fully under the counter|Budget","With backrest|45|45|More comfortable for long meals|Mid","Swivel|45|45|Easy to turn and chat|Mid"],
+"Fridge":["Single door|60|65|Compact for small households|Budget","Double door|70|70|Classic family size|Mid","Side-by-side|90|75|Large capacity for big families|Premium"],
+"Dining table":["Rectangular|160|80|Seats four to six|Mid","Round|100|100|Great for conversation in small spaces|Mid","Foldable|120|70|Folds away when not in use|Budget"],
+"Pendant lights":["Cluster of three|100|25|Warm glow over an island|Mid","Linear bar|120|20|One long light for long tables|Premium","Single drum|40|40|A simple focal light|Budget"],
+"Runner rug":["Washable|160|60|Easy to clean in front of the sink|Budget","Jute|180|60|Natural texture and warmth|Mid","Patterned|150|60|Hides spills and adds colour|Mid"],
+"Desk":["Standard|140|70|The everyday workhorse|Mid","L-shaped|160|140|Room for two monitors and papers|Premium","Standing desk|140|70|Adjustable height for healthy work|Premium","Compact wall desk|100|50|Folds flat in small corners|Budget"],
+"Ergonomic chair":["Mesh task chair|60|60|Breathable with lumbar support|Mid","Executive|65|65|Padded and plush for long days|Premium","Kneeling|55|50|Posture-friendly and compact|Budget"],
+"Filing cabinet":["2-drawer|45|55|Compact paper storage|Budget","3-drawer|45|60|Taller storage for more files|Mid","Rolling pedestal|40|50|Tucks beneath the desk|Mid"],
+"Task lamp":["Adjustable desk lamp|30|30|Focused light where you need it|Mid","LED clamp|15|15|Clamps on and saves desk space|Budget","Classic banker lamp|25|25|Traditional green glass shade|Mid"]};
